@@ -544,6 +544,18 @@ async fn post_screen_brightness_out_of_range_returns_400() {
     }
 }
 
+/// The Dial's Experimental menu saves `scale_two_decimals`; without its
+/// default in `config::defaults` the backend answers 404 and the toggle never
+/// sticks.
+#[tokio::test]
+async fn post_scale_two_decimals_saves() {
+    let bench = Bench::new();
+    let reply = bench.post_settings(json!({"scale_two_decimals": true})).await;
+
+    assert_eq!(reply.status_code(), 200);
+    bench.assert_saved(json!({"scale_two_decimals": true}));
+}
+
 /// tests/test_api_settings.py::TestSettingsAPI::test_post_auto_purge_writes_the_flag_to_the_esp32
 #[tokio::test]
 async fn post_auto_purge_writes_the_flag_to_the_esp32() {

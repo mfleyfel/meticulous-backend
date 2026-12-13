@@ -66,6 +66,9 @@ pub mod keys {
     pub const HOSTNAME_OVERRIDE: &str = "hostname_override";
     pub const CLOCK_FORMAT_24_HOUR: &str = "clock_format_24_hour";
     pub const SCREEN_BRIGHTNESS: &str = "screen_brightness";
+    /// The Dial's Experimental toggle for showing the scale's weight to
+    /// 0.01 g: only the Dial reads it, the backend just keeps it.
+    pub const SCALE_TWO_DECIMALS: &str = "scale_two_decimals";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -177,6 +180,7 @@ pub fn defaults() -> Value {
             HOSTNAME_OVERRIDE: null,
             CLOCK_FORMAT_24_HOUR: true,
             SCREEN_BRIGHTNESS: SCREEN_BRIGHTNESS_DEFAULT,
+            SCALE_TWO_DECIMALS: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,

@@ -39,6 +39,7 @@
       "keyboard": false,
       "menus": false
     },
+    "scale_two_decimals": false,
     "screen_brightness": 1.0,
     "shot_data_sharing": null,
     "ssh_enabled": true,
