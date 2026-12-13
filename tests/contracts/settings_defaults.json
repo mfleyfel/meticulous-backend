@@ -39,7 +39,10 @@
       "keyboard": false,
       "menus": false
     },
+    "scale_double_tap_full": false,
     "scale_two_decimals": false,
+    "scale_vessel_subtract": false,
+    "scale_vessels": [],
     "screen_brightness": 1.0,
     "shot_data_sharing": null,
     "ssh_enabled": true,
