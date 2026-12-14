@@ -18,6 +18,7 @@
     "sounds_theme"
   ],
   "user": {
+    "after_shot_adjust": false,
     "allow_legacy_json": false,
     "allow_stage_skipping": false,
     "auto_purge_after_shot": false,
