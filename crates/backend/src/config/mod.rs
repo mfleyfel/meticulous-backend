@@ -78,6 +78,9 @@ pub mod keys {
     /// The weighing vessels saved from the Dial's MyChanges menu, each
     /// `{"name": str, "weight": grams}`. Only the Dial reads them.
     pub const SCALE_VESSELS: &str = "scale_vessels";
+    /// The Dial's MyChanges toggle for changing the profile's variables on
+    /// the heating screen: only the Dial reads it, the backend just keeps it.
+    pub const HEATING_ADJUST: &str = "heating_adjust";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -193,6 +196,7 @@ pub fn defaults() -> Value {
             SCALE_DOUBLE_TAP_FULL: false,
             SCALE_VESSEL_SUBTRACT: false,
             SCALE_VESSELS: [],
+            HEATING_ADJUST: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,

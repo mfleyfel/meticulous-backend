@@ -28,6 +28,7 @@
     "disallow_firmware_flashing": false,
     "enable_sounds": true,
     "heat_on_boot": true,
+    "heating_adjust": false,
     "heating_timeout": 10,
     "hostname_override": null,
     "idle_screen": "default",
