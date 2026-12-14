@@ -78,12 +78,10 @@ pub mod keys {
     /// The weighing vessels saved from the Dial's MyChanges menu, each
     /// `{"name": str, "weight": grams}`. Only the Dial reads them.
     pub const SCALE_VESSELS: &str = "scale_vessels";
-    /// The Dial's MyChanges toggle for changing the profile's variables on
-    /// the heating screen: only the Dial reads it, the backend just keeps it.
-    pub const HEATING_ADJUST: &str = "heating_adjust";
     /// The Dial's MyChanges toggle for changing the profile's variables
-    /// after a shot: only the Dial reads it, the backend just keeps it.
-    pub const AFTER_SHOT_ADJUST: &str = "after_shot_adjust";
+    /// while heating and after a shot: only the Dial reads it, the backend
+    /// just keeps it.
+    pub const PROFILE_ADJUST: &str = "profile_adjust";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -199,8 +197,7 @@ pub fn defaults() -> Value {
             SCALE_DOUBLE_TAP_FULL: false,
             SCALE_VESSEL_SUBTRACT: false,
             SCALE_VESSELS: [],
-            HEATING_ADJUST: false,
-            AFTER_SHOT_ADJUST: false,
+            PROFILE_ADJUST: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,
@@ -448,6 +445,14 @@ fn normalize(tree: &mut Value) {
     user.shift_remove("allow_debug_sending");
     // Retired: the machine always stops on the Kalman weight prediction.
     user.shift_remove("disturbance_resilience");
+    // The Dial's two MyChanges toggles for a profile's variables, while
+    // heating and after a shot, became `profile_adjust`: on if either was.
+    let heating = user.shift_remove("heating_adjust");
+    let after_shot = user.shift_remove("after_shot_adjust");
+    let was_on = |v: &Option<Value>| v.as_ref().and_then(Value::as_bool) == Some(true);
+    if was_on(&heating) || was_on(&after_shot) {
+        user.insert(keys::PROFILE_ADJUST.to_string(), Value::Bool(true));
+    }
 
     let stored = user
         .get(keys::PROFILE_PARTIAL_RETRACTION)

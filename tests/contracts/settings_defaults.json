@@ -18,7 +18,6 @@
     "sounds_theme"
   ],
   "user": {
-    "after_shot_adjust": false,
     "allow_legacy_json": false,
     "allow_stage_skipping": false,
     "auto_purge_after_shot": false,
@@ -29,11 +28,11 @@
     "disallow_firmware_flashing": false,
     "enable_sounds": true,
     "heat_on_boot": true,
-    "heating_adjust": false,
     "heating_timeout": 10,
     "hostname_override": null,
     "idle_screen": "default",
     "partial_retraction": 45.33,
+    "profile_adjust": false,
     "profile_order": [],
     "report_contact_mail": null,
     "reverse_scrolling": {
