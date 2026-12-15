@@ -46,6 +46,7 @@
     "scale_vessels": [],
     "screen_brightness": 1.0,
     "shot_data_sharing": null,
+    "shot_ghost": false,
     "ssh_enabled": true,
     "tare_behavior": "after_retraction",
     "time_zone": null,

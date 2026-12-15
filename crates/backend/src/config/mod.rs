@@ -82,6 +82,10 @@ pub mod keys {
     /// while heating and after a shot: only the Dial reads it, the backend
     /// just keeps it.
     pub const PROFILE_ADJUST: &str = "profile_adjust";
+    /// The Dial's MyChanges toggle for showing the last shot of the profile
+    /// as a ghost during and after a shot: only the Dial reads it, the
+    /// backend just keeps it.
+    pub const SHOT_GHOST: &str = "shot_ghost";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -198,6 +202,7 @@ pub fn defaults() -> Value {
             SCALE_VESSEL_SUBTRACT: false,
             SCALE_VESSELS: [],
             PROFILE_ADJUST: false,
+            SHOT_GHOST: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,
