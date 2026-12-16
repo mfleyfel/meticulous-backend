@@ -544,7 +544,7 @@ async fn post_screen_brightness_out_of_range_returns_400() {
     }
 }
 
-/// The Dial's MyChanges menu saves `scale_two_decimals`; without its default
+/// The Dial's Met Mods menu saves `scale_two_decimals`; without its default
 /// in `config::defaults` the backend answers 404 and the toggle never sticks.
 #[tokio::test]
 async fn post_scale_two_decimals_saves() {
@@ -557,7 +557,7 @@ async fn post_scale_two_decimals_saves() {
     bench.assert_saved(json!({"scale_two_decimals": true}));
 }
 
-/// The Dial's MyChanges menu saves `scale_double_tap_full`; without its
+/// The Dial's Met Mods menu saves `scale_double_tap_full`; without its
 /// default in `config::defaults` the backend answers 404 and the toggle never
 /// sticks.
 #[tokio::test]
@@ -571,7 +571,7 @@ async fn post_scale_double_tap_full_saves() {
     bench.assert_saved(json!({"scale_double_tap_full": true}));
 }
 
-/// The Dial's MyChanges menu saves `scale_vessel_subtract`; without its
+/// The Dial's Met Mods menu saves `scale_vessel_subtract`; without its
 /// default in `config::defaults` the backend answers 404 and the toggle never
 /// sticks.
 #[tokio::test]
@@ -585,7 +585,7 @@ async fn post_scale_vessel_subtract_saves() {
     bench.assert_saved(json!({"scale_vessel_subtract": true}));
 }
 
-/// The Dial's MyChanges menu saves the whole list of vessels as
+/// The Dial's Met Mods menu saves the whole list of vessels as
 /// `scale_vessels`, a whole number of grams as an int among floats; without
 /// its default in `config::defaults` the backend answers 404.
 #[tokio::test]
@@ -603,7 +603,7 @@ async fn post_scale_vessels_saves() {
     bench.assert_saved(json!({"scale_vessels": vessels}));
 }
 
-/// The Dial's MyChanges menu saves `profile_adjust`; without its default in
+/// The Dial's Met Mods menu saves `profile_adjust`; without its default in
 /// `config::defaults` the backend answers 404 and the toggle never sticks.
 #[tokio::test]
 async fn post_profile_adjust_saves() {

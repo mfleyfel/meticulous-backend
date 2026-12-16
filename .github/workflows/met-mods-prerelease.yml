@@ -1,12 +1,12 @@
-name: MyChanges pre-release
+name: Met Mods pre-release
 
-# Builds the arm64 .deb on every push to a MyChanges branch and publishes it
-# as a pre-release tagged with the commit (mychanges-<short sha>), attached as
+# Builds the arm64 .deb on every push to a Met Mods branch and publishes it
+# as a pre-release tagged with the commit (met-mods-<short sha>), attached as
 # meticulous-backend_arm64.deb with its .sha256. Not on main, whose merges
-# publish a tested pre-release instead (mychanges-release.yml), nor on the
+# publish a tested pre-release instead (met-mods-release.yml), nor on the
 # copies of Meticulous' own branches, which a sync with them pushes to.
 #
-# A pre-release reaches nobody by itself: the Dial fork's install-mychanges.sh
+# A pre-release reaches nobody by itself: the Dial fork's install-met-mods.sh
 # installs the latest release, and pre-releases only with --pre. A tag that
 # already has a release is left alone, so a re-run never replaces a build that
 # may have been tested.
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mychanges-release-${{ github.sha }}
+  group: met-mods-release-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -69,7 +69,7 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        tag="mychanges-${GITHUB_SHA::7}"
+        tag="met-mods-${GITHUB_SHA::7}"
         if gh release view "$tag" >/dev/null 2>&1; then
           echo "::notice title=Release kept::$tag already has a release"
           exit 0

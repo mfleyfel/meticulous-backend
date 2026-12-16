@@ -85,7 +85,7 @@ fn load_removes_retired_disturbance_resilience_setting() {
     }
 }
 
-/// The Dial's MyChanges toggles `heating_adjust`, `after_shot_adjust` and
+/// The Dial's Met Mods toggles `heating_adjust`, `after_shot_adjust` and
 /// `shot_ghost` became one, `profile_adjust`: a file with any of them on
 /// loads with it on, and no old key is kept or served again.
 #[test]

@@ -1,7 +1,7 @@
-name: MyChanges release
+name: Met Mods release
 
-# Publishes the tested build when a MyChanges branch is merged into main: the
-# pre-release built from the merged commit (mychanges-prerelease.yml) becomes
+# Publishes the tested build when a Met Mods branch is merged into main: the
+# pre-release built from the merged commit (met-mods-prerelease.yml) becomes
 # the latest release with its files unchanged, so the release is byte for byte
 # the build that was tested. Nothing is built here.
 #
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mychanges-release
+  group: met-mods-release
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
           tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
           # From the merged commit back, past commits that only change unbuilt files, to its build.
           for sha in $(gh api "repos/$GH_REPO/commits?sha=$merged&per_page=30" --jq '.[].sha'); do
-            tag="mychanges-${sha::7}"
+            tag="met-mods-${sha::7}"
             if echo "$tags" | grep -qx "$tag"; then
               gh release edit "$tag" --prerelease=false --latest
               echo "::notice title=Released::$tag, built from $sha"
