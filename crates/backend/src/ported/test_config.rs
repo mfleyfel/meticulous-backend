@@ -85,17 +85,18 @@ fn load_removes_retired_disturbance_resilience_setting() {
     }
 }
 
-/// The Dial's MyChanges toggles `heating_adjust` and `after_shot_adjust`
-/// became one, `profile_adjust`: a file with either one on loads with it on,
-/// and neither old key is kept or served again.
+/// The Dial's MyChanges toggles `heating_adjust`, `after_shot_adjust` and
+/// `shot_ghost` became one, `profile_adjust`: a file with any of them on
+/// loads with it on, and no old key is kept or served again.
 #[test]
 fn load_folds_the_adjust_toggles_into_profile_adjust() {
-    for (heating, after_shot, expected) in [
-        (Some(true), None, true),
-        (None, Some(true), true),
-        (Some(false), Some(true), true),
-        (Some(false), Some(false), false),
-        (None, None, false),
+    for (heating, after_shot, ghost, expected) in [
+        (Some(true), None, None, true),
+        (None, Some(true), None, true),
+        (Some(false), Some(true), None, true),
+        (None, None, Some(true), true),
+        (Some(false), Some(false), Some(false), false),
+        (None, None, None, false),
     ] {
         let mut disk = config::defaults();
         if let Some(on) = heating {
@@ -103,6 +104,9 @@ fn load_folds_the_adjust_toggles_into_profile_adjust() {
         }
         if let Some(on) = after_shot {
             disk[keys::USER]["after_shot_adjust"] = json!(on);
+        }
+        if let Some(on) = ghost {
+            disk[keys::USER]["shot_ghost"] = json!(on);
         }
         disk[keys::USER]
             .as_object_mut()
@@ -113,9 +117,11 @@ fn load_folds_the_adjust_toggles_into_profile_adjust() {
         assert_eq!(store.get(keys::USER, keys::PROFILE_ADJUST), json!(expected));
         assert!(!store.contains(keys::USER, "heating_adjust"));
         assert!(!store.contains(keys::USER, "after_shot_adjust"));
+        assert!(!store.contains(keys::USER, "shot_ghost"));
         let persisted = read_yaml(&path);
         assert_eq!(persisted[keys::USER].get("heating_adjust"), None);
         assert_eq!(persisted[keys::USER].get("after_shot_adjust"), None);
+        assert_eq!(persisted[keys::USER].get("shot_ghost"), None);
     }
 }
 

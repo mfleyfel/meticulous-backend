@@ -1,0 +1,82 @@
+name: MyChanges pre-release
+
+# Builds the arm64 .deb on every push to a MyChanges branch and publishes it
+# as a pre-release tagged with the commit (mychanges-<short sha>), attached as
+# meticulous-backend_arm64.deb with its .sha256. Not on main, whose merges
+# publish a tested pre-release instead (mychanges-release.yml), nor on the
+# copies of Meticulous' own branches, which a sync with them pushes to.
+#
+# A pre-release reaches nobody by itself: the Dial fork's install-mychanges.sh
+# installs the latest release, and pre-releases only with --pre. A tag that
+# already has a release is left alone, so a re-run never replaces a build that
+# may have been tested.
+on:
+  push:
+    branches-ignore:
+      - main
+      - stable
+      - beta
+      - nightly
+      - 'gates/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mychanges-release-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+
+    - name: Read the package version
+      id: version
+      run: echo "version=$(grep '^version' Cargo.toml | head -1 | sed 's/.*"\(.*\)".*/\1/')" >> "$GITHUB_OUTPUT"
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build the .deb and its debug file
+      uses: docker/build-push-action@v6
+      with:
+        context: .
+        file: Dockerfile.deb
+        platforms: linux/arm64
+        build-args: |
+          VERSION=${{ steps.version.outputs.version }}
+          ARCH=arm64
+        outputs: type=local,dest=out
+        cache-from: type=gha,scope=deb-arm64
+        cache-to: type=gha,mode=max,scope=deb-arm64
+
+    - name: Package ships every runtime file
+      run: |
+        mkdir pkg
+        dpkg-deb -x out/meticulous-backend_*.deb pkg
+        python3 tests/package/verify_package.py --repo . --package pkg \
+          --debug-file out/meticulous-backend_*.debug
+
+    - name: Publish the pre-release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tag="mychanges-${GITHUB_SHA::7}"
+        if gh release view "$tag" >/dev/null 2>&1; then
+          echo "::notice title=Release kept::$tag already has a release"
+          exit 0
+        fi
+        cp out/meticulous-backend_*.deb meticulous-backend_arm64.deb
+        sha256sum meticulous-backend_arm64.deb > meticulous-backend_arm64.deb.sha256
+        printf 'Backend %s, built from %s on %s.\n' \
+          "$(basename out/meticulous-backend_*.deb)" "$GITHUB_SHA" "$GITHUB_REF_NAME" > notes.md
+        gh release create "$tag" meticulous-backend_arm64.deb meticulous-backend_arm64.deb.sha256 \
+          --target "$GITHUB_SHA" --prerelease --title "$tag" --notes-file notes.md

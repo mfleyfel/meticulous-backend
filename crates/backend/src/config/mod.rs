@@ -78,14 +78,11 @@ pub mod keys {
     /// The weighing vessels saved from the Dial's MyChanges menu, each
     /// `{"name": str, "weight": grams}`. Only the Dial reads them.
     pub const SCALE_VESSELS: &str = "scale_vessels";
-    /// The Dial's MyChanges toggle for changing the profile's variables
-    /// while heating and after a shot: only the Dial reads it, the backend
-    /// just keeps it.
-    pub const PROFILE_ADJUST: &str = "profile_adjust";
-    /// The Dial's MyChanges toggle for showing the last shot of the profile
-    /// as a ghost during and after a shot: only the Dial reads it, the
+    /// The Dial's MyChanges toggle for its profile features: changing the
+    /// profile's variables while heating and after a shot, and the last shot
+    /// as a ghost during and after a shot. Only the Dial reads it, the
     /// backend just keeps it.
-    pub const SHOT_GHOST: &str = "shot_ghost";
+    pub const PROFILE_ADJUST: &str = "profile_adjust";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -202,7 +199,6 @@ pub fn defaults() -> Value {
             SCALE_VESSEL_SUBTRACT: false,
             SCALE_VESSELS: [],
             PROFILE_ADJUST: false,
-            SHOT_GHOST: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,
@@ -450,12 +446,14 @@ fn normalize(tree: &mut Value) {
     user.shift_remove("allow_debug_sending");
     // Retired: the machine always stops on the Kalman weight prediction.
     user.shift_remove("disturbance_resilience");
-    // The Dial's two MyChanges toggles for a profile's variables, while
-    // heating and after a shot, became `profile_adjust`: on if either was.
+    // The Dial's MyChanges toggles for a profile's variables, while heating
+    // and after a shot, and for the last shot's ghost became
+    // `profile_adjust`: on if any of them was.
     let heating = user.shift_remove("heating_adjust");
     let after_shot = user.shift_remove("after_shot_adjust");
+    let ghost = user.shift_remove("shot_ghost");
     let was_on = |v: &Option<Value>| v.as_ref().and_then(Value::as_bool) == Some(true);
-    if was_on(&heating) || was_on(&after_shot) {
+    if was_on(&heating) || was_on(&after_shot) || was_on(&ghost) {
         user.insert(keys::PROFILE_ADJUST.to_string(), Value::Bool(true));
     }
 
