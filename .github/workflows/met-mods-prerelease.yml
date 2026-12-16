@@ -6,8 +6,8 @@ name: Met Mods pre-release
 # publish a tested pre-release instead (met-mods-release.yml), nor on the
 # copies of Meticulous' own branches, which a sync with them pushes to.
 #
-# A pre-release reaches nobody by itself: the Dial fork's install-met-mods.sh
-# installs the latest release, and pre-releases only with --pre. A tag that
+# A pre-release reaches nobody by itself: the Dial fork's install-met-mods.ps1
+# installs the latest release, and pre-releases only with -Pre. A tag that
 # already has a release is left alone, so a re-run never replaces a build that
 # may have been tested.
 on:
