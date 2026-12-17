@@ -66,6 +66,23 @@ pub mod keys {
     pub const HOSTNAME_OVERRIDE: &str = "hostname_override";
     pub const CLOCK_FORMAT_24_HOUR: &str = "clock_format_24_hour";
     pub const SCREEN_BRIGHTNESS: &str = "screen_brightness";
+    /// The Dial's Met Mods toggle for showing the scale's weight to
+    /// 0.01 g: only the Dial reads it, the backend just keeps it.
+    pub const SCALE_TWO_DECIMALS: &str = "scale_two_decimals";
+    /// The Dial's Met Mods toggle for opening the full-screen scale with a
+    /// double tare: only the Dial reads it, the backend just keeps it.
+    pub const SCALE_DOUBLE_TAP_FULL: &str = "scale_double_tap_full";
+    /// The Dial's Met Mods toggle for showing the scale's weight without the
+    /// weight of the vessel on it (`SCALE_VESSELS`): only the Dial reads it.
+    pub const SCALE_VESSEL_SUBTRACT: &str = "scale_vessel_subtract";
+    /// The weighing vessels saved from the Dial's Met Mods menu, each
+    /// `{"name": str, "weight": grams}`. Only the Dial reads them.
+    pub const SCALE_VESSELS: &str = "scale_vessels";
+    /// The Dial's Met Mods toggle for its profile features: changing the
+    /// profile's variables while heating and after a shot, and the last shot
+    /// as a ghost during and after a shot. Only the Dial reads it, the
+    /// backend just keeps it.
+    pub const PROFILE_ADJUST: &str = "profile_adjust";
 
     // logging
     pub const LOGGING_SENSOR_MESSAGES: &str = "log_all_sensor_messages";
@@ -177,6 +194,11 @@ pub fn defaults() -> Value {
             HOSTNAME_OVERRIDE: null,
             CLOCK_FORMAT_24_HOUR: true,
             SCREEN_BRIGHTNESS: SCREEN_BRIGHTNESS_DEFAULT,
+            SCALE_TWO_DECIMALS: false,
+            SCALE_DOUBLE_TAP_FULL: false,
+            SCALE_VESSEL_SUBTRACT: false,
+            SCALE_VESSELS: [],
+            PROFILE_ADJUST: false,
         },
         WIFI: {
             WIFI_MODE: WIFI_MODE_AP,
@@ -424,6 +446,16 @@ fn normalize(tree: &mut Value) {
     user.shift_remove("allow_debug_sending");
     // Retired: the machine always stops on the Kalman weight prediction.
     user.shift_remove("disturbance_resilience");
+    // The Dial's Met Mods toggles for a profile's variables, while heating
+    // and after a shot, and for the last shot's ghost became
+    // `profile_adjust`: on if any of them was.
+    let heating = user.shift_remove("heating_adjust");
+    let after_shot = user.shift_remove("after_shot_adjust");
+    let ghost = user.shift_remove("shot_ghost");
+    let was_on = |v: &Option<Value>| v.as_ref().and_then(Value::as_bool) == Some(true);
+    if was_on(&heating) || was_on(&after_shot) || was_on(&ghost) {
+        user.insert(keys::PROFILE_ADJUST.to_string(), Value::Bool(true));
+    }
 
     let stored = user
         .get(keys::PROFILE_PARTIAL_RETRACTION)

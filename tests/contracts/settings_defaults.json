@@ -32,6 +32,7 @@
     "hostname_override": null,
     "idle_screen": "default",
     "partial_retraction": 45.33,
+    "profile_adjust": false,
     "profile_order": [],
     "report_contact_mail": null,
     "reverse_scrolling": {
@@ -39,6 +40,10 @@
       "keyboard": false,
       "menus": false
     },
+    "scale_double_tap_full": false,
+    "scale_two_decimals": false,
+    "scale_vessel_subtract": false,
+    "scale_vessels": [],
     "screen_brightness": 1.0,
     "shot_data_sharing": null,
     "ssh_enabled": true,
